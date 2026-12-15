@@ -28,7 +28,7 @@ test-slow: ## Large-disk / long-running tests only
 
 all: format-check lint typecheck test ## Every quality gate
 
-audit: ## Fail on known advisories in any locked package
+audit: ## Fail on known advisories in the locked packages this platform installs
 	uv export --frozen --no-emit-project --all-groups --format requirements.txt -q -o .audit-requirements.txt
 	uv run pip-audit --strict --disable-pip -r .audit-requirements.txt; status=$$?; rm -f .audit-requirements.txt; exit $$status
 

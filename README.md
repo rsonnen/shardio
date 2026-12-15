@@ -128,7 +128,8 @@ uv run ruff check . && uv run ruff format --check .
 
 ## Releasing
 
-1. Bump `version` in `pyproject.toml` in a pull request and merge it.
+1. In a pull request, run `uv version --bump patch` (or `minor`, `major`), which updates both
+   `pyproject.toml` and `uv.lock`, and merge it.
 2. Tag the merge commit and push the tag: `git tag -a v0.1.2 -m v0.1.2 && git push origin v0.1.2`.
 3. Approve the `pypi` deployment on the release run in the Actions tab.
 
