@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install format format-check lint typecheck test test-slow all audit outdated build publish clean
+.PHONY: help install format format-check lint typecheck test test-slow all audit build clean
 
 help: ## List targets
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -9,13 +9,13 @@ install: ## Build the venv (uv sync)
 	uv sync
 
 format: ## Format src and tests in place
-	uv run ruff format src tests
+	uv run ruff format src tests scripts
 
 format-check: ## Fail if src or tests are not formatted
-	uv run ruff format --check src tests
+	uv run ruff format --check src tests scripts
 
 lint: ## ruff check
-	uv run ruff check src tests
+	uv run ruff check src tests scripts
 
 typecheck: ## mypy --strict on src and tests
 	uv run mypy
@@ -28,20 +28,12 @@ test-slow: ## Large-disk / long-running tests only
 
 all: format-check lint typecheck test ## Every quality gate
 
-audit: ## Fail on known advisories in any locked package (pip-audit)
+audit: ## Fail on known advisories in any locked package
 	uv export --frozen --no-emit-project --all-groups --format requirements.txt -q -o .audit-requirements.txt
-	uvx pip-audit --strict --disable-pip -r .audit-requirements.txt
-	rm -f .audit-requirements.txt
-
-outdated: ## Fail if any locked package has a newer release (leaves uv.lock upgraded)
-	uv lock --upgrade
-	git diff --exit-code uv.lock
+	uv run pip-audit --strict --disable-pip -r .audit-requirements.txt; status=$$?; rm -f .audit-requirements.txt; exit $$status
 
 build: ## Build sdist and wheel into dist/
 	uv build
-
-publish: all build ## Run every gate, build, then upload to PyPI (UV_PUBLISH_TOKEN from .env)
-	set -a && . ./.env && set +a && uv publish
 
 clean: ## Remove caches
 	rm -rf .pytest_cache .ruff_cache .mypy_cache

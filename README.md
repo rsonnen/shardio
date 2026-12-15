@@ -100,7 +100,7 @@ This matches the assumption that consumers are idempotent and that wipe-and-retr
 ## Dependencies
 
 - Python ≥ 3.14
-- `pyarrow ≥ 25.0.1` (Parquet I/O)
+- `pyarrow ≥ 26.0.1` (Parquet I/O)
 - Standard library `zipfile` (ZIP_STORED, ZIP64)
 
 ## Layout on disk
@@ -125,3 +125,13 @@ uv run pytest -m slow         # ZIP64 boundary test (~5 GiB on tmpfs/disk)
 uv run mypy                   # strict type checking
 uv run ruff check . && uv run ruff format --check .
 ```
+
+## Releasing
+
+1. Bump `version` in `pyproject.toml` in a pull request and merge it.
+2. Tag the merge commit and push the tag: `git tag -a v0.1.2 -m v0.1.2 && git push origin v0.1.2`.
+3. Approve the `pypi` deployment on the release run in the Actions tab.
+
+The release workflow checks the tag against the project version, runs every gate, builds and
+smoke-tests the sdist and wheel, publishes them to PyPI through trusted publishing with PEP 740
+attestations, and creates the GitHub Release.
