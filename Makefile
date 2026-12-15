@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install format format-check lint typecheck test test-slow all build publish clean
+.PHONY: help install format format-check lint typecheck test test-slow all audit outdated build publish clean
 
 help: ## List targets
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -27,6 +27,15 @@ test-slow: ## Large-disk / long-running tests only
 	uv run pytest -m slow
 
 all: format-check lint typecheck test ## Every quality gate
+
+audit: ## Fail on known advisories in any locked package (pip-audit)
+	uv export --frozen --no-emit-project --all-groups --format requirements.txt -q -o .audit-requirements.txt
+	uvx pip-audit --strict --disable-pip -r .audit-requirements.txt
+	rm -f .audit-requirements.txt
+
+outdated: ## Fail if any locked package has a newer release (leaves uv.lock upgraded)
+	uv lock --upgrade
+	git diff --exit-code uv.lock
 
 build: ## Build sdist and wheel into dist/
 	uv build

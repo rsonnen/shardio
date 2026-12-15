@@ -1,9 +1,9 @@
 [project]
 name = "shardio"
-version = "0.1.0"
+version = "0.1.1"
 description = "Sharded ZIP archive storage with Parquet index for many-small-blob workloads"
 requires-python = ">=3.14"
-dependencies = ["pyarrow>=25.0.1"]
+dependencies = ["pyarrow>=26.0.1"]
 authors = [{name = "Richard Sonnen", email = "richard@richardsonnen.com"}]
 readme = "README.md"
 license = {text = "MIT"}
@@ -14,6 +14,7 @@ classifiers = [
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: System :: Archiving",
 ]
 
@@ -23,14 +24,14 @@ Issues = "https://github.com/rsonnen/shardio/issues"
 
 [dependency-groups]
 dev = [
-    "pytest>=9.1.1",
+    "pytest>=9.2.0",
     "pytest-timeout>=2.4",
-    "ruff>=0.16.9",
-    "mypy>=2.3.1",
+    "ruff>=0.17.7",
+    "mypy>=2.4.1",
 ]
 
 [build-system]
-requires = ["hatchling>=1.32.4"]
+requires = ["hatchling>=1.33.0"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
