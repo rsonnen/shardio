@@ -8,16 +8,16 @@ help: ## List targets
 install: ## Build the venv (uv sync)
 	uv sync
 
-format: ## Format src and tests in place
+format: ## Format src, tests and scripts in place
 	uv run ruff format src tests scripts
 
-format-check: ## Fail if src or tests are not formatted
+format-check: ## Fail if src, tests or scripts are not formatted
 	uv run ruff format --check src tests scripts
 
 lint: ## ruff check
 	uv run ruff check src tests scripts
 
-typecheck: ## mypy --strict on src and tests
+typecheck: ## mypy --strict on src, tests and scripts
 	uv run mypy
 
 test: ## Unit tests (skips the slow marker)
